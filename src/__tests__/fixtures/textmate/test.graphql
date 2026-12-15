@@ -95,3 +95,18 @@ extend union Result @tag
 # <------ keyword.extend.graphql
 query extend { id }
 #     ^^^^^^ entity.name.function.graphql
+
+union Result @tag(name: "example") =
+#            ^^^^ entity.name.function.directive.graphql
+#                                  ^ punctuation.assignment.graphql
+  | User
+# ^ punctuation.or.graphql
+#   ^^^^ support.type.graphql
+  | # next member
+    Team
+#   ^^^^ support.type.graphql
+union More = Query | Product
+#            ^^^^^ support.type.graphql
+#                    ^^^^^^^ support.type.graphql
+type Response { result: Result }
+# <---- keyword.type.graphql

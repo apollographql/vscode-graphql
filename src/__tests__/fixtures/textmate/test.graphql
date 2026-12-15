@@ -110,3 +110,10 @@ union More = Query | Product
 #                    ^^^^^^^ support.type.graphql
 type Response { result: Result }
 # <---- keyword.type.graphql
+
+query { search(limit: 42, scores: [-2, 1.5, 2E4, -1.5e-3]) }
+#                     ^^ constant.numeric.integer.graphql
+#                                  ^^ constant.numeric.integer.graphql
+#                                      ^^^ constant.numeric.float.graphql
+#                                           ^^^ constant.numeric.float.graphql
+#                                                ^^^^^^^ constant.numeric.float.graphql

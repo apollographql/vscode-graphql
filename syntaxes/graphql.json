@@ -86,10 +86,7 @@
       "name": "meta.type.object.graphql",
       "begin": "\\s*({)",
       "end": "\\s*(})",
-      "beginCaptures": {
-        "1": { "name": "punctuation.operation.graphql" }
-      },
-      "endCaptures": {
+      "captures": {
         "1": { "name": "punctuation.operation.graphql" }
       },
       "patterns": [
@@ -127,10 +124,7 @@
         {
           "begin": "\\s*({)",
           "end": "\\s*(})",
-          "beginCaptures": {
-            "1": { "name": "punctuation.operation.graphql" }
-          },
-          "endCaptures": {
+          "captures": {
             "1": { "name": "punctuation.operation.graphql" }
           },
           "patterns": [
@@ -347,10 +341,7 @@
       "name": "meta.selectionset.graphql",
       "begin": "\\s*({)",
       "end": "\\s*(})",
-      "beginCaptures": {
-        "1": { "name": "punctuation.operation.graphql" }
-      },
-      "endCaptures": {
+      "captures": {
         "1": { "name": "punctuation.operation.graphql" }
       },
       "patterns": [
@@ -418,10 +409,7 @@
       "name": "meta.arguments.graphql",
       "begin": "\\s*(\\()",
       "end": "\\s*(\\))",
-      "beginCaptures": {
-        "1": { "name": "meta.brace.round.directive.graphql" }
-      },
-      "endCaptures": {
+      "captures": {
         "1": { "name": "meta.brace.round.directive.graphql" }
       },
       "patterns": [
@@ -522,10 +510,7 @@
           "name": "meta.type.object.graphql",
           "begin": "\\s*({)",
           "end": "\\s*(})",
-          "beginCaptures": {
-            "1": { "name": "punctuation.operation.graphql" }
-          },
-          "endCaptures": {
+          "captures": {
             "1": { "name": "punctuation.operation.graphql" }
           },
           "patterns": [
@@ -561,10 +546,7 @@
           "name": "meta.listvalues.graphql",
           "begin": "\\s*+(\\[)",
           "end": "\\s*(\\])",
-          "endCaptures": {
-            "1": { "name": "meta.brace.square.graphql" }
-          },
-          "beginCaptures": {
+          "captures": {
             "1": { "name": "meta.brace.square.graphql" }
           },
           "patterns": [{ "include": "#graphql-value" }]
@@ -577,10 +559,7 @@
           "name": "meta.objectvalues.graphql",
           "begin": "\\s*+({)",
           "end": "\\s*(})",
-          "beginCaptures": {
-            "1": { "name": "meta.brace.curly.graphql" }
-          },
-          "endCaptures": {
+          "captures": {
             "1": { "name": "meta.brace.curly.graphql" }
           },
           "patterns": [

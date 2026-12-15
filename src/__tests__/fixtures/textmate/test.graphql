@@ -78,3 +78,20 @@ type Product implements Node @key(fields: "id") {
   id: ID!
 # ^^ variable.graphql
 }
+
+extend schema @tag
+# <------ keyword.extend.graphql
+extend type User @tag
+# <------ keyword.extend.graphql
+extend enum Role @tag
+# <------ keyword.extend.graphql
+extend interface Node @tag
+# <------ keyword.extend.graphql
+extend input Options @tag
+# <------ keyword.extend.graphql
+extend scalar Date @tag
+# <------ keyword.extend.graphql
+extend union Result @tag
+# <------ keyword.extend.graphql
+query extend { id }
+#     ^^^^^^ entity.name.function.graphql

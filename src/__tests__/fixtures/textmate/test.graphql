@@ -35,3 +35,15 @@ query Lookup($filter: Options =
 #   ^^^^^^^ variable.object.key.graphql
 #            ^^^^^ constant.language.boolean.graphql
 #                    ^^^^ variable.parameter.graphql
+
+"A \"quoted\" title"
+#    ^^^^^^ comment.line.graphql.js
+type Book {
+  """A \""" delimiter"""
+#      ^^^^ constant.character.escape.graphql
+#           ^^^^^^^^^ comment.line.graphql.js
+  title: String
+# ^^^^^ variable.graphql
+}
+query { search(body: """A \""" value""") }
+#                              ^^^^^ string.quoted.triple.block.graphql

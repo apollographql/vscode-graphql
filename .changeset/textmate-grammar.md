@@ -2,4 +2,4 @@
 "vscode-apollo": patch
 ---
 
-Highlight GraphQL definitions with whitespace before the colon. Recognize compact and multiline defaults and stop after the first value.
+Highlight GraphQL definitions with whitespace before the colon. Recognize compact and multiline defaults and stop after the first value. Keep escaped quotes inside descriptions and block strings.

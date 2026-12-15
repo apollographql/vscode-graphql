@@ -208,7 +208,8 @@
           "end": "(\"\"\")",
           "beginCaptures": {
             "1": { "name": "punctuation.whitespace.comment.leading.graphql" }
-          }
+          },
+          "patterns": [{ "include": "#graphql-block-string-escape" }]
         },
         {
           "name": "comment.line.graphql.js",
@@ -216,7 +217,8 @@
           "end": "(\")",
           "beginCaptures": {
             "1": { "name": "punctuation.whitespace.comment.leading.graphql" }
-          }
+          },
+          "patterns": [{ "include": "#graphql-string-content" }]
         }
       ]
     },
@@ -467,7 +469,12 @@
       "endCaptures": {
         "1": { "name": "string.quoted.triple.block.graphql" },
         "2": { "name": "punctuation.definition.string.end.graphql" }
-      }
+      },
+      "patterns": [{ "include": "#graphql-block-string-escape" }]
+    },
+    "graphql-block-string-escape": {
+      "name": "constant.character.escape.graphql",
+      "match": "\\\\\"\"\""
     },
     "graphql-string-value": {
       "contentName": "string.quoted.double.graphql",

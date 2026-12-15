@@ -47,3 +47,16 @@ type Book {
 }
 query { search(body: """A \""" value""") }
 #                              ^^^^^ string.quoted.triple.block.graphql
+
+"Unfinished description
+type Image { url: String }
+#    ^^^^^ support.type.graphql
+#            ^^^ variable.graphql
+query {
+  search(q: "unfinished value
+  )
+  next
+# ^^^^ variable.graphql
+}
+query After { id }
+#     ^^^^^ entity.name.function.graphql

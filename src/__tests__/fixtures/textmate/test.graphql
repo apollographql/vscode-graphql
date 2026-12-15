@@ -12,3 +12,26 @@ input Filter { active : Boolean }
 query GetItem($id : ID!) { item(key: $id) { name } }
 #             ^^^ variable.parameter.graphql
 #                   ^^ support.type.builtin.graphql
+
+input Options {
+  name: String = # default
+#              ^ punctuation.assignment.graphql
+    "Ada" "Next field" enabled: Boolean=true
+#    ^^^ string.quoted.double.graphql
+#          ^^^^^^^^^^ comment.line.graphql.js
+#                      ^^^^^^^ variable.graphql
+#                                       ^^^^ constant.language.boolean.graphql
+  ids: [ID] = ["one"] "More" extra: ID
+#               ^^^ string.quoted.double.graphql
+#                            ^^^^^ variable.graphql
+}
+type Search {
+  find(q: String="""value""" take: Int): ID
+#                   ^^^^^ string.quoted.triple.block.graphql
+#                            ^^^^ variable.parameter.graphql
+}
+query Lookup($filter: Options =
+  { enabled: false } $key: ID!) { item(key: $key) { name } }
+#   ^^^^^^^ variable.object.key.graphql
+#            ^^^^^ constant.language.boolean.graphql
+#                    ^^^^ variable.parameter.graphql

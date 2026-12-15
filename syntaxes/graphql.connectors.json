@@ -24,9 +24,6 @@
           "include": "source.graphql#graphql-comment"
         },
         {
-          "include": "source.graphql#literal-quasi-embedded"
-        },
-        {
           "include": "source.graphql#graphql-skip-newlines"
         }
       ]
@@ -63,9 +60,6 @@
         },
         {
           "include": "#graphql-argument"
-        },
-        {
-          "include": "source.graphql#literal-quasi-embedded"
         }
       ]
     },
@@ -170,9 +164,6 @@
         },
         {
           "include": "source.graphql#graphql-comment"
-        },
-        {
-          "include": "source.graphql#literal-quasi-embedded"
         }
       ]
     },

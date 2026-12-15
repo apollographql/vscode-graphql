@@ -1,0 +1,119 @@
+# SYNTAX TEST "source.graphql"
+
+schema { query : Query }
+#        ^^^^^ variable.arguments.graphql
+#                ^^^^^ support.type.graphql
+type Query { item(key : ID!) : Item, name : String }
+#                 ^^^ variable.parameter.graphql
+#                                  ^ punctuation.comma.graphql
+#                                    ^^^^ variable.graphql
+input Filter { active : Boolean }
+#              ^^^^^^ variable.graphql
+query GetItem($id : ID!) { item(key: $id) { name } }
+#             ^^^ variable.parameter.graphql
+#                   ^^ support.type.builtin.graphql
+
+input Options {
+  name: String = # default
+#              ^ punctuation.assignment.graphql
+    "Ada" "Next field" enabled: Boolean=true
+#    ^^^ string.quoted.double.graphql
+#          ^^^^^^^^^^ comment.line.graphql.js
+#                      ^^^^^^^ variable.graphql
+#                                       ^^^^ constant.language.boolean.graphql
+  ids: [ID] = ["one"] "More" extra: ID
+#               ^^^ string.quoted.double.graphql
+#                            ^^^^^ variable.graphql
+}
+type Search {
+  find(q: String="""value""" take: Int): ID
+#                   ^^^^^ string.quoted.triple.block.graphql
+#                            ^^^^ variable.parameter.graphql
+}
+query Lookup($filter: Options =
+  { enabled: false } $key: ID!) { item(key: $key) { name } }
+#   ^^^^^^^ variable.object.key.graphql
+#            ^^^^^ constant.language.boolean.graphql
+#                    ^^^^ variable.parameter.graphql
+
+"A \"quoted\" title"
+#    ^^^^^^ comment.line.graphql.js
+type Book {
+  """A \""" delimiter"""
+#      ^^^^ constant.character.escape.graphql
+#           ^^^^^^^^^ comment.line.graphql.js
+  title: String
+# ^^^^^ variable.graphql
+}
+query { search(body: """A \""" value""") }
+#                              ^^^^^ string.quoted.triple.block.graphql
+
+"Unfinished description
+type Image { url: String }
+#    ^^^^^ support.type.graphql
+#            ^^^ variable.graphql
+query {
+  search(q: "unfinished value
+  )
+  next
+# ^^^^ variable.graphql
+}
+query After { id }
+#     ^^^^^ entity.name.function.graphql
+
+extend enum Role @tag
+type User { email: String }
+#    ^^^^ support.type.graphql
+#           ^^^^^ variable.graphql
+extend input Options @tag
+input More { flag: Boolean }
+#     ^^^^ support.type.graphql
+extend type Product implements & Node & Named
+#                   ^^^^^^^^^^ keyword.implements.graphql
+#                              ^ keyword.operator.logical.graphql
+#                                       ^^^^^ support.type.graphql
+type Price { amount: Float }
+# <---- keyword.type.graphql
+type Product implements Node @key(fields: "id") {
+  id: ID!
+# ^^ variable.graphql
+}
+
+extend schema @tag
+# <------ keyword.extend.graphql
+extend type User @tag
+# <------ keyword.extend.graphql
+extend enum Role @tag
+# <------ keyword.extend.graphql
+extend interface Node @tag
+# <------ keyword.extend.graphql
+extend input Options @tag
+# <------ keyword.extend.graphql
+extend scalar Date @tag
+# <------ keyword.extend.graphql
+extend union Result @tag
+# <------ keyword.extend.graphql
+query extend { id }
+#     ^^^^^^ entity.name.function.graphql
+
+union Result @tag(name: "example") =
+#            ^^^^ entity.name.function.directive.graphql
+#                                  ^ punctuation.assignment.graphql
+  | User
+# ^ punctuation.or.graphql
+#   ^^^^ support.type.graphql
+  | # next member
+    Team
+#   ^^^^ support.type.graphql
+union More = Query | Product
+#            ^^^^^ support.type.graphql
+#                    ^^^^^^^ support.type.graphql
+type Response { result: Result }
+# <---- keyword.type.graphql
+
+query { search(limit: 42, scores: [-2, 1.5, 2E4, -1.5e-3]) }
+#                     ^^ constant.numeric.integer.graphql
+#                                  ^^ constant.numeric.integer.graphql
+#                                      ^^^ constant.numeric.float.graphql
+#                                           ^^^ constant.numeric.float.graphql
+#                                                ^^^^^^^ constant.numeric.float.graphql

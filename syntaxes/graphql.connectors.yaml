@@ -15,7 +15,6 @@ repository:
     patterns:
       - include: "#connector-arguments"
       - include: source.graphql#graphql-comment
-      - include: source.graphql#literal-quasi-embedded
       - include: source.graphql#graphql-skip-newlines
   # a variation of source.graphql#graphql-arguments
   connector-arguments:
@@ -40,7 +39,6 @@ repository:
       # this is also present in the original source.graphql#graphql-arguments, but as an inlined pattern
       # moved into it's own rule here for readability
       - include: "#graphql-argument"
-      - include: source.graphql#literal-quasi-embedded
   # Mapping-valued directive arguments, in both GraphQL string forms.
   # with a sub-pattern to match """ blocks and embed the
   # source.apollo.connectors.mapping grammar into those
@@ -107,7 +105,6 @@ repository:
       # and we want to look for connectors-specific keys inside of that
       - include: "#http-object-value"
       - include: source.graphql#graphql-comment
-      - include: source.graphql#literal-quasi-embedded
   # based on source.graphql#graphql-object-value
   http-object-value:
     patterns:

@@ -1,0 +1,14 @@
+# SYNTAX TEST "source.graphql"
+
+schema { query : Query }
+#        ^^^^^ variable.arguments.graphql
+#                ^^^^^ support.type.graphql
+type Query { item(key : ID!) : Item, name : String }
+#                 ^^^ variable.parameter.graphql
+#                                  ^ punctuation.comma.graphql
+#                                    ^^^^ variable.graphql
+input Filter { active : Boolean }
+#              ^^^^^^ variable.graphql
+query GetItem($id : ID!) { item(key: $id) { name } }
+#             ^^^ variable.parameter.graphql
+#                   ^^ support.type.builtin.graphql

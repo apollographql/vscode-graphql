@@ -60,3 +60,21 @@ query {
 }
 query After { id }
 #     ^^^^^ entity.name.function.graphql
+
+extend enum Role @tag
+type User { email: String }
+#    ^^^^ support.type.graphql
+#           ^^^^^ variable.graphql
+extend input Options @tag
+input More { flag: Boolean }
+#     ^^^^ support.type.graphql
+extend type Product implements & Node & Named
+#                   ^^^^^^^^^^ keyword.implements.graphql
+#                              ^ keyword.operator.logical.graphql
+#                                       ^^^^^ support.type.graphql
+type Price { amount: Float }
+# <---- keyword.type.graphql
+type Product implements Node @key(fields: "id") {
+  id: ID!
+# ^^ variable.graphql
+}
